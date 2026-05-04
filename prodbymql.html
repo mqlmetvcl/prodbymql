@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>prodbymql — Esport Merch</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     CÁC BIẾN MÀU — SỬA Ở ĐÂY ĐỂ ĐỔI MÀU TOÀN TRANG
+     ============================================= */
+  :root {
+    --red: #E8303A;         /* Màu chủ đạo */
+    --red-dark: #B8222A;    /* Màu chủ đạo tối hơn */
+    --cream: #F7F5F2;       /* Nền kem */
+    --black: #0E0E0E;       /* Chữ đen */
+    --gray: #888;           /* Chữ xám */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F7F5F2;
+    color: #111;
+    overflow-x: hidden;
+  }
+
+  /* =============================================
+     NAVBAR
+     ============================================= */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: #fff;
+    border-bottom: 1px solid #E8E6E2;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-left { display: flex; flex-direction: column; gap: 3px; }
+  .nav-left .nav-tag {
+    font-size: 10px; color: var(--red);
+    font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .nav-left a {
+    display: block; font-size: 12px; color: #666;
+    text-decoration: none; line-height: 1.9;
+  }
+  .nav-left a:hover { color: #111; }
+
+  /* =============================================
+     LOGO — ĐỔI TÊN THƯƠNG HIỆU Ở ĐÂY
+     ============================================= */
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: .18em;
+    color: var(--black); text-align: center; line-height: 1;
+  }
+  .logo span { color: var(--red); }
+
+  .nav-icons { display: flex; gap: 14px; align-items: center; }
+  .nav-icons a {
+    font-size: 18px; color: #666; text-decoration: none;
+    transition: color .15s;
+  }
+  .nav-icons a:hover { color: #111; }
+
+  /* =============================================
+     HERO SECTION
+     ============================================= */
+  .hero {
+    background: #fff;
+    position: relative;
+    padding: 2rem 2.5rem 0;
+    overflow: hidden;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: .5rem;
+  }
+
+  .hero-sub-tag {
+    font-size: 10px; color: var(--gray);
+    text-transform: uppercase; letter-spacing: .12em; margin-bottom: .4rem;
+  }
+
+  /* =============================================
+     TAGLINE HERO — SỬA NỘI DUNG Ở ĐÂY
+     ============================================= */
+  .hero-eyebrow {
+    font-size: .85rem; font-weight: 500;
+    color: #333; max-width: 180px; line-height: 1.5;
+  }
+
+  .hero-season {
+    font-size: 10px; color: var(--red);
+    font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; text-align: right;
+  }
+
+  .hero-center {
+    display: flex; justify-content: center;
+    position: relative; z-index: 3;
+    margin: .5rem 0 -70px;
+  }
+
+  /* =============================================
+     ẢNH SẢN PHẨM HERO — THAY <img> VÀO ĐÂY
+     ============================================= */
+  .hero-product {
+    width: 220px; height: 180px;
+    background: linear-gradient(155deg, #E8303A22, #E8303A08);
+    border-radius: 50% 50% 38% 38%;
+    display: flex; align-items: center;
+    justify-content: center; font-size: 5rem;
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 9rem);
+    line-height: .88; color: var(--black);
+    letter-spacing: -.01em; white-space: nowrap;
+    display: flex; align-items: flex-end;
+  }
+
+  .hero-headline .gap {
+    display: inline-block;
+    width: clamp(150px, 19vw, 210px);
+  }
+
+  /* =============================================
+     ABOUT SECTION — SỬA MÔ TẢ THƯƠNG HIỆU Ở ĐÂY
+     ============================================= */
+  .about-row {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; padding: 2rem 2.5rem 1.8rem;
+    gap: 1.5rem; flex-wrap: wrap;
+    background: #fff; border-top: 1px solid #eee;
+  }
+
+  .about-left .label {
+    font-size: 10px; color: #aaa;
+    text-transform: uppercase; letter-spacing: .1em; margin-bottom: .35rem;
+  }
+  .about-left .title { font-size: .95rem; font-weight: 500; }
+
+  .about-right { max-width: 360px; }
+  .about-right p {
+    font-size: .85rem; line-height: 1.8;
+    color: #555; margin-bottom: 1rem;
+  }
+
+  .btn-pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--red); color: #fff; border: none;
+    padding: .6rem 1.4rem; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .8rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: opacity .18s;
+  }
+  .btn-pill:hover { opacity: .82; }
+
+  .btn-arrow {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; color: var(--red);
+    display: flex; align-items: center;
+    justify-content: center; font-size: .85rem; font-weight: 700;
+  }
+
+  /* =============================================
+     PRODUCTS SECTION — THÊM/SỬA SẢN PHẨM Ở ĐÂY
+     ============================================= */
+  .products-section {
+    background: var(--red);
+    padding: 2.5rem 2.5rem 3rem;
+  }
+
+  .products-tabs {
+    display: flex; align-items: center;
+    justify-content: center; gap: 2.5rem; margin-bottom: 1.8rem;
+  }
+
+  .tab {
+    font-size: .8rem; color: rgba(255,255,255,.55);
+    font-weight: 400; cursor: pointer;
+    padding: .15rem 0;
+    border-bottom: 1.5px solid transparent;
+    letter-spacing: .03em; transition: color .2s;
+  }
+  .tab.active {
+    color: #fff; font-weight: 600;
+    border-bottom: 1.5px solid #fff;
+  }
+
+  .products-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; letter-spacing: .12em;
+    color: #fff; text-align: center; line-height: 1;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem; margin-top: 1.5rem;
+  }
+
+  /* MỖI CARD SẢN PHẨM */
+  .pcard {
+    background: rgba(255,255,255,.16);
+    border-radius: 18px;
+    padding: 1.4rem 1rem 1rem;
+    display: flex; flex-direction: column; gap: .8rem;
+    cursor: pointer; transition: background .2s;
+  }
+  .pcard:hover { background: rgba(255,255,255,.27); }
+
+  .pcard-badge {
+    background: #fff; color: var(--red-dark);
+    font-size: .62rem; font-weight: 700;
+    padding: .2rem .55rem; border-radius: 50px;
+    letter-spacing: .06em;
+    display: inline-flex; align-items: center; gap: .22rem;
+    width: fit-content;
+  }
+  .badge-dot { width: 5px; height: 5px; background: var(--red-dark); border-radius: 50%; }
+
+  /* ẢNH SẢN PHẨM — THAY BẰNG <img src="..."> */
+  .pcard-img {
+    width: 100%; aspect-ratio: 1;
+    background: rgba(255,255,255,.22);
+    border-radius: 12px;
+    display: flex; align-items: center;
+    justify-content: center; font-size: 3rem;
+    overflow: hidden;
+  }
+  .pcard-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .pcard-row {
+    display: flex; align-items: center;
+    justify-content: space-between; width: 100%;
+  }
+
+  /* TÊN VÀ GIÁ SẢN PHẨM */
+  .pcard-name { font-size: .92rem; font-weight: 500; color: #fff; }
+  .pcard-price { font-size: .74rem; color: rgba(255,255,255,.65); margin-top: 2px; }
+
+  .btn-learn {
+    background: #fff; color: var(--red-dark); border: none;
+    padding: .38rem .9rem; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .72rem; font-weight: 600;
+    cursor: pointer; transition: opacity .18s; white-space: nowrap;
+  }
+  .btn-learn:hover { opacity: .8; }
+
+  /* =============================================
+     EDITORIAL / STORY SECTION
+     ============================================= */
+  .editorial {
+    padding: 3rem 2.5rem;
+    display: flex; gap: 2.5rem;
+    flex-wrap: wrap; align-items: flex-start;
+    background: #fff;
+  }
+
+  .ed-text { flex: 1; min-width: 220px; }
+  .ed-text p {
+    font-size: .84rem; line-height: 1.85;
+    color: #555; margin-bottom: 1rem; max-width: 280px;
+  }
+
+  .ed-images {
+    flex: 1; min-width: 240px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: .8rem;
+  }
+
+  /* ẢNH EDITORIAL — THAY BẰNG <img src="..."> */
+  .ed-img {
+    background: var(--cream); border-radius: 12px;
+    aspect-ratio: 1;
+    display: flex; align-items: center;
+    justify-content: center; font-size: 2.2rem;
+    overflow: hidden;
+  }
+  .ed-img img { width: 100%; height: 100%; object-fit: cover; }
+  .ed-img.tall { aspect-ratio: .72; grid-row: span 2; }
+
+  /* =============================================
+     WATERMARK
+     ============================================= */
+  .watermark-row {
+    padding: 1rem 2.5rem 0;
+    overflow: hidden; background: #fff;
+  }
+  .watermark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem; letter-spacing: .08em;
+    color: #EDE9E4; line-height: 1; white-space: nowrap;
+  }
+
+  /* =============================================
+     COLLECTIONS — SỬA TÊN BỘ SƯU TẬP Ở ĐÂY
+     ============================================= */
+  .collections-section {
+    padding: 2rem 2.5rem 3rem;
+    background: #fff; border-top: 1px solid #eee;
+  }
+  .coll-label {
+    font-size: .72rem; color: #aaa;
+    text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem;
+  }
+  .coll-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  .coll-card {
+    background: var(--cream); border-radius: 14px;
+    padding: 1.6rem 1rem;
+    display: flex; flex-direction: column;
+    align-items: center; gap: .5rem;
+    cursor: pointer; transition: background .2s;
+    border: 1px solid transparent; text-decoration: none;
+  }
+  .coll-card:hover { background: #F0C4C4; border-color: #E8303A33; }
+  .coll-card span { font-size: 2rem; }
+  .coll-card p { font-size: .78rem; font-weight: 500; color: #333; text-align: center; }
+
+  /* =============================================
+     FOOTER — SỬA THÔNG TIN LIÊN HỆ Ở ĐÂY
+     ============================================= */
+  footer {
+    text-align: center; padding: 1.6rem;
+    border-top: 1px solid #eee;
+    font-size: .75rem; color: #bbb; background: #fff;
+  }
+  footer a { color: var(--red); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- =============================================
+     NAVBAR
+     ============================================= -->
+<nav>
+  <div class="nav-left">
+    <span class="nav-tag">Drop ●</span>
+    <a href="#collections">Collections</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+  </div>
+
+  <!-- ĐỔI TÊN THƯƠNG HIỆU TẠI ĐÂY -->
+  <div class="logo">prod<span>by</span>mql</div>
+
+  <div class="nav-icons">
+    <a href="#" title="Tìm kiếm">&#9906;</a>
+    <a href="#" title="Giỏ hàng">&#9798;</a>
+  </div>
+</nav>
+
+<!-- =============================================
+     HERO
+     ============================================= -->
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="hero-sub-tag">Esport Merch · Vietnam</div>
+      <!-- SỬA TAGLINE Ở ĐÂY -->
+      <div class="hero-eyebrow">Wear your game.<br>Rep your scene.</div>
+    </div>
+    <!-- SỬA TÊN SEASON Ở ĐÂY -->
+    <div class="hero-season">Season 01 · 2025</div>
+  </div>
+
+  <div class="hero-center">
+    <!-- THAY BẰNG ẢNH SẢN PHẨM: <img src="anh-san-pham.png" style="width:220px;"> -->
+    <div class="hero-product">&#128083;</div>
+  </div>
+
+  <div class="hero-headline">
+    your<span class="gap"></span>drop
+  </div>
+</div>
+
+<!-- =============================================
+     ABOUT
+     ============================================= -->
+<div class="about-row" id="about">
+  <div class="about-left">
+    <div class="label">About us</div>
+    <div class="title">Chúng tôi làm gì</div>
+  </div>
+  <div class="about-right">
+    <!-- SỬA MÔ TẢ THƯƠNG HIỆU Ở ĐÂY -->
+    <p>Mỗi sản phẩm của <strong>prodbymql</strong> được thiết kế riêng cho cộng đồng esport Việt Nam — từ áo đến phụ kiện, mang tinh thần thi đấu vào từng đường kim mũi chỉ.</p>
+    <a href="#about" class="btn-pill">
+      Tìm hiểu thêm
+      <span class="btn-arrow">&#8594;</span>
+    </a>
+  </div>
+</div>
+
+<!-- =============================================
+     PRODUCTS — THÊM/SỬA SẢN PHẨM TẠI ĐÂY
+     ============================================= -->
+<div class="products-section" id="collections">
+  <div class="products-tabs">
+    <div class="tab">Fan Picks</div>
+    <div class="tab active products-headline">NEW DROPS</div>
+    <div class="tab">Bestsellers</div>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- SẢN PHẨM 1 — SỬA TÊN, GIÁ, BADGE, ẢNH -->
+    <div class="pcard">
+      <div class="pcard-badge"><span class="badge-dot"></span> LIMITED</div>
+      <!-- Thay emoji bằng: <img src="hoodie.jpg"> -->
+      <div class="pcard-img">&#128083;</div>
+      <div class="pcard-row">
+        <div>
+          <div class="pcard-name">Hoodie MQL</div>
+          <div class="pcard-price">450.000đ</div>
+        </div>
+        <button class="btn-learn">Shop now</button>
+      </div>
+    </div>
+
+    <!-- SẢN PHẨM 2 -->
+    <div class="pcard">
+      <div class="pcard-badge"><span class="badge-dot"></span> NEW</div>
+      <div class="pcard-img">&#128247;</div>
+      <div class="pcard-row">
+        <div>
+          <div class="pcard-name">Tee Season 01</div>
+          <div class="pcard-price">250.000đ</div>
+        </div>
+        <button class="btn-learn">Shop now</button>
+      </div>
+    </div>
+
+    <!-- SẢN PHẨM 3 -->
+    <div class="pcard">
+      <div class="pcard-badge"><span class="badge-dot"></span> HOT</div>
+      <div class="pcard-img">&#127925;</div>
+      <div class="pcard-row">
+        <div>
+          <div class="pcard-name">Cap Esport</div>
+          <div class="pcard-price">180.000đ</div>
+        </div>
+        <button class="btn-learn">Shop now</button>
+      </div>
+    </div>
+
+    <!-- THÊM SẢN PHẨM MỚI: SAO CHÉP BLOCK TRÊN VÀ DÁN VÀO ĐÂY -->
+
+  </div>
+</div>
+
+<!-- =============================================
+     EDITORIAL / OUR STORY
+     ============================================= -->
+<div class="editorial">
+  <div class="ed-text">
+    <!-- SỬA NỘI DUNG STORY Ở ĐÂY -->
+    <p>Chúng tôi yêu esport và muốn fan được mặc những gì xứng tầm với đam mê của họ.</p>
+    <p>prodbymql ra đời từ cộng đồng, cho cộng đồng — mỗi drop là một câu chuyện, mỗi item là một phần của scene.</p>
+    <a href="#about" class="btn-pill">
+      Our story
+      <span class="btn-arrow">&#8594;</span>
+    </a>
+  </div>
+  <div class="ed-images">
+    <!-- THAY BẰNG ẢNH THẬT: <img src="anh1.jpg"> bên trong div -->
+    <div class="ed-img">&#127918;</div>
+    <div class="ed-img tall">&#127939;</div>
+    <div class="ed-img">&#9889;</div>
+  </div>
+</div>
+
+<!-- WATERMARK -->
+<div class="watermark-row">
+  <div class="watermark">prodbymql</div>
+</div>
+
+<!-- =============================================
+     COLLECTIONS
+     ============================================= -->
+<div class="collections-section">
+  <div class="coll-label">Our collections</div>
+  <div class="coll-grid">
+    <!-- SỬA TÊN VÀ ICON BỘ SƯU TẬP Ở ĐÂY -->
+    <a href="#" class="coll-card">
+      <span>&#128083;</span>
+      <p>Apparel</p>
+    </a>
+    <a href="#" class="coll-card">
+      <span>&#127381;</span>
+      <p>Accessories</p>
+    </a>
+    <a href="#" class="coll-card">
+      <span>&#128293;</span>
+      <p>Limited Drops</p>
+    </a>
+  </div>
+</div>
+
+<!-- =============================================
+     FOOTER — SỬA THÔNG TIN LIÊN HỆ Ở ĐÂY
+     ============================================= -->
+<footer id="reviews">
+  <p>© 2025 <strong>prodbymql</strong> · Esport Merch · Việt Nam</p>
+  <p style="margin-top:.4rem;">
+    <!-- THÊM LINK MẠNG XÃ HỘI -->
+    <a href="#">Instagram</a> ·
+    <a href="#">Facebook</a> ·
+    <a href="#">TikTok</a>
+  </p>
+</footer>
+
+</body>
+</html>
